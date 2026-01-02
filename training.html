@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrenamiento Sistemático - Misión Teclado</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="stats">
+        <div>
+            Nivel: 
+            <select id="level-select" onchange="changeLevel(this.value)" style="background: #0d1117; color: white; border: 1px solid #4a90e2; padding: 5px; border-radius: 4px;">
+                <!-- Opciones generadas por JS -->
+            </select>
+        </div>
+        <div>Racha: <span id="streak-val">0</span></div>
+        <div>Progreso: <span id="progress-val">0</span>%</div>
+        <div>Aciertos: <span id="aciertos-val">0</span></div>
+        <div>Errores: <span id="errores-val">0</span></div>
+        <div>PPM: <span id="ppm-val">0</span></div>
+        <button id="reset-stats-btn" onclick="resetStats()" style="background: #f85149; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; margin-left: 10px;">Reiniciar</button>
+    </div>
+
+    <div class="container" style="margin-top: 20px;">
+        <div class="progress-bar">
+            <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        
+        <div id="target-container" class="target-text">
+            <!-- Se generará por JS -->
+        </div>
+
+        <div id="keyboard" class="keyboard">
+            <!-- Teclado generado dinámicamente -->
+        </div>
+
+        <div class="history-wrapper">
+            <div id="history-header" onclick="toggleHistory()">
+                <span>Historial (Ver últimas 3 líneas)</span>
+                <span id="history-toggle-icon">▼</span>
+            </div>
+            <div id="history-log" class="history-collapsed">
+                <!-- Se llenará con JS -->
+            </div>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <button onclick="location.href='index.html'">Menú Principal</button>
+        </div>
+    </div>
+
+    <script src="training.js"></script>
+</body>
+</html>

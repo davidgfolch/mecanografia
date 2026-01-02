@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misión Teclado - Aprende Jugando</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Misión Teclado</h1>
+        <p>¡Bienvenido, cadete espacial! Tu misión es proteger la galaxia escribiendo las palabras antes de que toquen la base.</p>
+        
+        <div class="instructions">
+            <h3>📖 Cómo jugar:</h3>
+            <ul>
+                <li><strong>Observa:</strong> Las letras y palabras caerán desde la parte superior.</li>
+                <li><strong>Escribe:</strong> Pulsa las teclas en tu teclado físico para eliminarlas.</li>
+                <li><strong>Niveles:</strong> 
+                    <ul>
+                        <li><em>Nivel 1:</em> Letras básicas de la fila guía (asdf jklñ).</li>
+                        <li><em>Nivel 2:</em> Palabras cortas y sencillas.</li>
+                        <li><em>Nivel 3:</em> ¡Palabras espaciales completas!</li>
+                    </ul>
+                </li>
+                <li><strong>Dificultad:</strong> El juego se vuelve más rápido conforme aciertas. ¡No pierdas la concentración!</li>
+            </ul>
+        </div>
+
+        <div>
+            <h2>Selecciona tu modo de juego:</h2>
+            <div style="margin-bottom: 20px;">
+                <h3>🎓 Entrenamiento Sistemático</h3>
+                <p>Aprende la posición correcta de los dedos con repeticiones guiadas.</p>
+                <div id="training-levels" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px;">
+                    <!-- Se llenará dinámicamente -->
+                </div>
+            </div>
+            
+            <div style="border-top: 1px solid #30363d; padding-top: 20px;">
+                <h3>🎮 Misión Espacial (Juego)</h3>
+                <p>Pon a prueba tu velocidad en el espacio.</p>
+                <button class="secondary" onclick="location.href='game.html?level=1'">Nivel 1: Iniciación</button>
+                <button class="secondary" onclick="location.href='game.html?level=2'">Nivel 2: Explorador</button>
+                <button class="secondary" onclick="location.href='game.html?level=3'">Nivel 3: Maestro</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Lista de niveles para el menú principal (sincronizada con training.js)
+        const levels = [
+            "Fila Central",
+            "Pares Central-Superior",
+            "Fila Central + Superior",
+            "Pares Central-Inferior",
+            "Fila Central + Inferior",
+            "Mayúsculas y Minúsculas",
+            "Fila de Números",
+            "Símbolos y Números"
+        ];
+
+        const container = document.getElementById('training-levels');
+        levels.forEach((name, i) => {
+            const btn = document.createElement('button');
+            btn.style.padding = "8px";
+            btn.style.fontSize = "0.9rem";
+            btn.innerText = `${i + 1}. ${name}`;
+            btn.onclick = () => location.href = `training.html?level=${i}`;
+            container.appendChild(btn);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>En Partida - Misión Teclado</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="stats">
+        <div>Nivel: <span id="level-val">1</span></div>
+        <div>Puntos: <span id="score-val">0</span></div>
+        <div>Precisión: <span id="accuracy-val">100</span>%</div>
+    </div>
+
+    <div id="game-container">
+        <div id="game-over">
+            <h1>MISIÓN FALLIDA</h1>
+            <p>Puntos finales: <span id="final-score">0</span></p>
+            <button onclick="location.href='index.html'">Volver al Inicio</button>
+            <button class="secondary" onclick="location.reload()">Reintentar</button>
+        </div>
+    </div>
+
+    <div id="input-display">¡Prepárate!</div>
+
+    <script src="game.js"></script>
+</body>
+</html>
